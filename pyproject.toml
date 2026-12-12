@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quizgen"
+version = "1.0.0"
+description = "Turn study notes into multiple-choice quizzes with Claude, with every question checked against the notes."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Roux Duvenhage" }]
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=2.0",
+    "pydantic>=2.7",
+    "pypdf>=5.0",
+]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.40"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+quizgen = "quizgen.cli:main"
+
+[tool.setuptools]
+packages = ["quizgen"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
